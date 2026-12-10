@@ -14,4 +14,6 @@ cargo test
 
 Only `src/`, `tests/`, `Cargo.toml` and `Cargo.lock` enter the build (a source fileset), so a change to a document or a workflow never rebuilds the daemon.
 
+[contrib/wwan](contrib/wwan) holds the recovery scripts for a stalling `mtk_t7xx` cellular modem (tiered reset and a kernel-log watchdog) with their test; they are not part of the build.
+
 Licence: MIT OR Apache-2.0 (LICENSE-MIT, LICENSE-APACHE).
