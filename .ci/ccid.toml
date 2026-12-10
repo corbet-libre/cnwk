@@ -5,8 +5,8 @@ project = "cnwk"
 
 [checks.package]
 kind = "commands"
-cache_tools = [["nix", "--version"], ["moon", "--version"], ["proto", "--version"]]
-commands = [["nix", "build", "--no-link", "--no-update-lock-file", ".#nixnet"]]
+cache_tools = [["nix", "--version"], ["moon", "--version"], ["proto", "--version"], ["bash", "--version"]]
+commands = [["nix", "build", "--no-link", "--no-update-lock-file", ".#nixnet"], ["bash", "contrib/wwan/wwan.test.sh"]]
 
 [checks.rust]
 kind = "cargo"
