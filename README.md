@@ -24,4 +24,4 @@ Each release is two static Linux binaries, `nixnetd-v<version>-x86_64-unknown-li
 libraries at run time: download them, compare the checksums, and run them (`nixnetd --version` and `nixnetctl --version`
 name the release). A release is built from the tagged commit by `.ci/release-build.sh`, only when one is dispatched.
 
-Licence: MIT OR Apache-2.0 (LICENSE-MIT, LICENSE-APACHE).
+Licence: LGPL-3.0-only WITH LGPL-3.0-linking-exception; see [LICENSE.md](LICENSE.md).

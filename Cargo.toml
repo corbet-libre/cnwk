@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 description = "Provider-agnostic transport failover daemon: peer address publish + uplink route-metric publish, health-checked, hysteresis-damped"
 homepage = "https://forge.corbet.ch/corbet-libre/cnwk"
-license = "MIT OR Apache-2.0"
+license = "LGPL-3.0-only WITH LGPL-3.0-linking-exception"
 publish = false
 
 # nixnetd (resident daemon) and nixnetctl (status CLI) share all their
