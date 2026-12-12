@@ -30,7 +30,7 @@ serde_json = "1"
 
 # RFC3339 timestamp formatting/parsing for status.json's generatedAt/since
 # and state.json's winnerSince. Chosen over chrono for a smaller dependency
-# footprint (no chrono, no icu data tables) -- relevant on an e2-micro,
+# footprint (no chrono, no icu data tables) -- relevant on a small VM,
 # 1GB-RAM target.
 time = { version = "0.3", default-features = false, features = ["formatting", "parsing", "std"] }
 
