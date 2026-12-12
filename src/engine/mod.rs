@@ -1000,7 +1000,7 @@ impl Engine {
                 // ranked BELOW it is not elected merely because its cadence
                 // let it earn up first while the carried transport has passed
                 // every probe of this boot so far and is still earning up
-                // (srv, 2026-11-10: a 3 s overlay leg beat a 10 s LAN leg and
+                // (example-host: a 3 s overlay leg beat a 10 s LAN leg and
                 // was published for 12 s). The carried transport's next result
                 // settles it -- up: it is elected; any failure: the hold ends --
                 // so this lasts at most its up threshold.
@@ -1769,7 +1769,7 @@ mod tests {
         g.transports.len() - 1
     }
 
-    /// Regression test for the 2026-07-25 production incident: a host
+    /// Regression test for a production incident: a host
     /// with zero peer groups and zero uplink groups configured (nixnet
     /// enabled ahead of any real config being pushed -- a legitimate,
     /// expected state) has no transports to spawn, so `run()`'s terminal
@@ -1800,7 +1800,7 @@ mod tests {
             !handle.is_finished(),
             "run() returned before shutdown was triggered -- the \
              zero-transport case is falling through instead of blocking \
-             (regression of the 2026-07-25 fix)"
+             (regression of an earlier fix)"
         );
 
         shutdown.trigger();
@@ -1844,7 +1844,7 @@ mod tests {
         assert!(!eng.watchdog_healthy(Duration::from_secs(10)));
     }
 
-    /// Regression test for the 2026-08-03 production incident: `run()`
+    /// Regression test for a production incident: `run()`
     /// published nothing at startup, so a restart on a settled fleet --
     /// where by definition no winner CHANGES -- left the activation
     /// script's boot seed sitting in `/etc/hosts` indefinitely. That seed
