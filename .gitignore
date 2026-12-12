@@ -1,9 +1,4 @@
-result
-result-*
-
-# Cargo build artifacts. Cargo.lock is intentionally NOT ignored -- it's
-# committed so `nix build` (rustPlatform.buildRustPackage's cargoLock)
-# works fully offline and reproducibly.
+# Cargo build artifacts. Cargo.lock is committed so every build uses the same dependencies.
 /target
 
 # Cloudflare wrangler local cache (holds account id + name — never commit)
