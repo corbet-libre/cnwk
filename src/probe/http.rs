@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Plain-HTTP GET probe. Hand-rolled (no HTTP client crate) to keep the
-//! dependency/footprint minimal on an e2-micro-class target: the request
+//! dependency/footprint minimal on a small-VM-class target: the request
 //! this method ever needs to build is exactly one line plus a `Host`
 //! header, and all that's read back is a status line.
 //!
 //! `https://` targets are a known, narrow gap in this build (no TLS
-//! client wired up -- flagged for Julian rather than silently
+//! client wired up -- flagged for the maintainer rather than silently
 //! mishandled): they fail closed with a clear, non-fatal `Detail`
 //! explaining why, exactly like any other probe failure -- never a panic,
 //! never a hard daemon error. `method = "tcp"`/`"icmp"` or an `exec` probe
