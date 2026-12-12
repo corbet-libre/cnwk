@@ -201,7 +201,7 @@ impl RoutePublisher {
     /// adding B's beside it, and A is left with no default route at all
     /// until its DHCP client or NetworkManager notices. Every winner swap
     /// is exactly that shape: the new winner is promoted to the metric the
-    /// ex-winner still holds (Elitebook, 2026-11-16: the demoted Wi-Fi had
+    /// ex-winner still holds (a laptop: the demoted Wi-Fi had
     /// no default route for 40 s, so its probe failed and the standby path
     /// was gone).
     ///
