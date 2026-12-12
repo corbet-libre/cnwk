@@ -13,7 +13,7 @@
 //! across a reboot is the published address (with its confirmation time,
 //! under the same STALE-2 bound), as evidence from the previous boot that
 //! stays published until this boot elects a transport or that address's own
-//! transport fails in this boot. Observed 2026-11-10 on a laptop: both
+//! transport fails in this boot. Observed on a laptop: both
 //! transports of `server` restored as up with two failures each from the
 //! shutdown, so the first boot probe (no Wi-Fi lease yet) took both down,
 //! the winner flipped onto the overlay on the way, and lastKnownGood kept
@@ -712,13 +712,13 @@ mod tests {
         let (eng, dir) = new_test_engine();
         let mut original = new_peer_group("host-b", 0, config::ON_ALL_DOWN_LAST_KNOWN_GOOD);
         let lan = add_transport(&mut original, 10, "192.0.2.10");
-        let overlay = add_transport(&mut original, 20, "100.64.0.10");
+        let overlay = add_transport(&mut original, 20, "192.0.2.20");
         original.transports[lan].state = super::TransportState::Down;
         original.transports[lan].consecutive_failure = 7;
         original.transports[overlay].state = super::TransportState::Up;
         original.transports[overlay].consecutive_success = 11;
         original.winner = Some(overlay);
-        original.last_published_addr = "100.64.0.10".into();
+        original.last_published_addr = "192.0.2.20".into();
         original.last_confirmed_at = Some(ago(5));
         eng.state
             .lock()
@@ -731,7 +731,7 @@ mod tests {
         }
 
         let mut reordered = new_peer_group("host-b", 0, config::ON_ALL_DOWN_LAST_KNOWN_GOOD);
-        let overlay_now_first = add_transport(&mut reordered, 20, "100.64.0.10");
+        let overlay_now_first = add_transport(&mut reordered, 20, "192.0.2.20");
         let lan_now_second = add_transport(&mut reordered, 10, "192.0.2.10");
         let mut fresh = EngineState {
             peers: HashMap::from([("host-b".into(), reordered)]),
@@ -921,8 +921,8 @@ mod tests {
         std::fs::write(
             &path,
             r#"{"bootId":"test-boot-0001","peers":{"host-b":{"winnerId":"test-dynamic","degraded":false,
-               "lastPublishedAddress":"100.64.99.10",
-               "transports":[{"id":"test-dynamic","state":"up","consecutiveSuccess":7,"address":"100.64.99.10"}]}},"uplinks":{}}"#,
+               "lastPublishedAddress":"192.0.2.30",
+               "transports":[{"id":"test-dynamic","state":"up","consecutiveSuccess":7,"address":"192.0.2.30"}]}},"uplinks":{}}"#,
         )
         .unwrap();
 
@@ -937,10 +937,10 @@ mod tests {
 
         let group = &state.peers["host-b"];
         let restored = &group.transports[transport];
-        assert_eq!(restored.current_address, "100.64.99.10");
+        assert_eq!(restored.current_address, "192.0.2.30");
         assert_eq!(restored.state, super::TransportState::Up);
         assert_eq!(group.winner, Some(0));
-        assert_eq!(group.last_published_addr, "100.64.99.10");
+        assert_eq!(group.last_published_addr, "192.0.2.30");
         assert!(!group.degraded);
     }
 
