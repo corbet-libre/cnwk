@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! TF-7 and TF-8, reproduced from the trace that motivated them
-//! (2026-11-10, a laptop's first NFS mount of the boot): nixnetd restored
+//! (a laptop's first NFS mount of the boot): nixnetd restored
 //! both `server` transports as up from the previous boot, with two
 //! failures each from the shutdown; the first probes of the boot (no Wi-Fi
 //! lease yet) failed together; applied one at a time, the first took the
@@ -26,7 +26,7 @@ use crate::config;
 use crate::shutdown::Shutdown;
 
 const LAN: &str = "192.0.2.6";
-const OVERLAY: &str = "100.64.0.6";
+const OVERLAY: &str = "192.0.2.60";
 
 /// A transport whose probe succeeds while `<dir>/<name>.net` reads "up".
 /// Returns its index and the switch file.
@@ -433,7 +433,7 @@ fn a_carried_over_address_is_withdrawn_once_its_transport_fails_in_this_boot() {
     }
 }
 
-/// TF-7, srv's shape: the preferred LAN leg probes every 10 s, the overlay
+/// TF-7, example-host's shape: the preferred LAN leg probes every 10 s, the overlay
 /// every 3 s, so after a reboot the overlay earns up first. While the carried
 /// LAN entry's own transport passes every probe of this boot, the overlay is
 /// not elected over it; the LAN's next result settles it. Any failure of the
