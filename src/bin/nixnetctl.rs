@@ -76,6 +76,10 @@ fn parse_args() -> Result<(PathBuf, bool), ExitCode> {
                 eprintln!("usage: nixnetctl [-status-file PATH] [-json]");
                 return Err(ExitCode::SUCCESS);
             }
+            "-V" | "-version" | "--version" => {
+                println!("nixnetctl {}", env!("CARGO_PKG_VERSION"));
+                return Err(ExitCode::SUCCESS);
+            }
             s if s.starts_with("-status-file=") || s.starts_with("--status-file=") => {
                 let v = s.split_once('=').map(|(_, v)| v).unwrap_or_default();
                 status_path = PathBuf::from(v);

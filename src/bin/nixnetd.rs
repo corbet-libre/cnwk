@@ -48,6 +48,10 @@ fn parse_args() -> Result<PathBuf, ExitCode> {
                 eprintln!("usage: nixnetd [-config PATH]");
                 return Err(ExitCode::SUCCESS);
             }
+            "-V" | "-version" | "--version" => {
+                println!("nixnetd {}", env!("CARGO_PKG_VERSION"));
+                return Err(ExitCode::SUCCESS);
+            }
             s if s.starts_with("-config=") || s.starts_with("--config=") => {
                 let v = s.split_once('=').map(|(_, v)| v).unwrap_or_default();
                 config_path = PathBuf::from(v);

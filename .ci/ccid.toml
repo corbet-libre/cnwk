@@ -3,21 +3,35 @@
 schema = 1
 project = "cnwk"
 
-[checks.package]
-kind = "commands"
-cache_tools = [["nix", "--version"], ["moon", "--version"], ["proto", "--version"], ["bash", "--version"]]
-commands = [["nix", "build", "--no-link", "--no-update-lock-file", ".#nixnet"], ["bash", "contrib/wwan/wwan.test.sh"]]
-
+# Formatting, clippy and the tests of the daemon and its two binaries, and the template check of the wwan scripts.
 [checks.rust]
 kind = "cargo"
 actions = ["fmt", "test", "clippy"]
 all_targets = true
 
+[checks.wwan]
+kind = "commands"
+commands = [["bash", "contrib/wwan/wwan.test.sh"]]
+
 [render]
-render_schema = 2
+render_schema = 3
+
 [jobs.verify]
 scheduler = "forgejo"
 runs_on = "linux"
-checks = ["package", "rust"]
+checks = ["rust", "wwan"]
 workflow = "ci"
-command = ["bash", ".ci/run-cached.sh"]
+command = ["ccid:run-declared-checks"]
+
+# The release is two static Linux binaries (x86_64, musl: nixnetd and nixnetctl) plus SHA256SUMS, built only when a release is dispatched.
+[checks.release-build]
+kind = "commands"
+commands = [["bash", ".ci/release-build.sh"]]
+# never cached: a cached check sees only its declared environment, and the release run hands over CCID_RELEASE_*
+cache = false
+
+[release]
+kind = "binary"
+version = "Cargo.toml"
+platforms = ["linux-x86_64"]
+build = ["release-build"]

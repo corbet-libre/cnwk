@@ -1,9 +1,6 @@
-Checks are selected through `.ci/ccid.toml` and run by the pinned shared ccid runner on a trusted worker.
+Checks are declared in `.ci/ccid.toml` and run by the shared ccid runner on a trusted worker:
+`rust` (rustfmt, clippy, the tests) and `wwan` (the template check of the wwan scripts).
 
-The default selection is `rust,package`.
-
-Additional coverage limits:
-
-- Retain rustfmt/clippy/test plus package build alongside Nix module/VM checks.
-
-Hosted Actions keeps the full portable workflow available for manual fallback.
+A release is cut by dispatching the `release` workflow on main. It builds the two binaries
+(`nixnetd`, `nixnetctl`) as static x86_64 Linux executables and publishes them with `SHA256SUMS`
+on the forge (see "Releases" in the README).
